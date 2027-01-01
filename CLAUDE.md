@@ -13,7 +13,9 @@ The script requires macOS with Apple Music running when it reaches the rename st
 
 ## Architecture
 
-Everything lives in `rename_movements.py`. The pipeline is:
+`import_cd.py` is a separate CD tagging and import loop: camera or image files → `claude -p --json-schema` (style guide in `STYLE_GUIDE`) → review and edit → AppleScript on the `audio CD playlist` → `convert` → playlist → `drutil eject`. State is in `~/.config/track-rename/import_cd.json`.
+
+The movement renamer lives in `rename_movements.py`. The pipeline is:
 
 1. **Parse** — `load_library` reads the XML plist; `group_tracks_by_album` buckets tracks by `(album, artist)`.
 2. **Detect** — a rename strategy walks each album's tracks in disc/track order, maintaining a rolling `current_prefix`. Two strategies exist:
